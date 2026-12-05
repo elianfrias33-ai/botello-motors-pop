@@ -1,28 +1,39 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#0a0a0a">
 <title>Botello Motors Pop — Puerto Plata, RD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0A0A0A;
-  --surface: #141414;
-  --surface-h: #1A1A1A;
-  --accent: #FF5500;
-  --accent-d: #CC4400;
-  --accent-action: #B83E00;
-  --accent-action-hover: #983300;
-  --accent-glow: rgba(255, 85, 0, .12);
-  --fg: #EBEBEB;
-  --muted: #A0A0A0;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --display: 'Oswald', system-ui, sans-serif;
-  --ease: cubic-bezier(.4, 0, .2, 1);
+  --orange: #FF5500;
+  --orange-hot: #ff6a1a;
+  --orange-deep: #cc4400;
+  --ink: #0a0a0a;
+  --ink-2: #111111;
+  --ink-3: #1a1a1a;
+  --ink-4: #262626;
+  --bone: #f2efe9;
+  --bone-2: #e8e4dc;
+  --paper: #ffffff;
+  --white: #ffffff;
+  --wa: #25d366;
+  --line-d: rgba(255,255,255,.10);
+  --line-l: rgba(10,10,10,.10);
+  --muted-d: rgba(255,255,255,.55);
+  --muted-l: rgba(10,10,10,.55);
+  --f-display: "Archivo", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: clamp(16px, 4vw, 56px);
+  --maxw: 1400px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --nav-h: 72px;
   color-scheme: dark;
 }
 
@@ -30,941 +41,820 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 80px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--fg);
+  font-family: var(--f-body);
+  background: var(--ink);
+  color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
 }
 
 img { max-width: 100%; display: block }
 a { text-decoration: none; color: inherit }
 
-/* SKIP LINK */
 .skip-link {
-  position: absolute;
-  top: -100%;
-  left: 16px;
-  background: var(--accent-action);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 0 0 6px 6px;
-  font-size: .85rem;
-  font-weight: 600;
-  z-index: 200;
+  position: absolute; top: -100%; left: 16px;
+  background: var(--orange); color: #fff;
+  padding: 8px 16px; border-radius: 0 0 6px 6px;
+  font-size: .85rem; font-weight: 600; z-index: 200;
   transition: top .2s;
 }
 .skip-link:focus { top: 0 }
 
-/* FOCUS STYLES */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-/* UTILITIES */
-.mx { max-width: 1200px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 0 max(20px, env(safe-area-inset-right, 0px)) }
-.section { padding-block: 100px 100px }
-
-/* BUTTONS */
+/* ===================== BUTTONS ===================== */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px;
   padding: 14px 32px;
-  font-family: var(--sans);
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  border-radius: 4px;
+  font-family: var(--f-display); font-size: .72rem;
+  letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  border: none; cursor: pointer; border-radius: var(--radius-sm);
   transition: background .3s var(--ease), transform .3s var(--ease), border-color .3s var(--ease);
 }
-.b-accent { background: var(--accent-action); color: #fff }
-.b-accent:hover { background: var(--accent-action-hover); transform: translateY(-2px) }
-.b-outline { background: transparent; color: var(--fg); border: 1px solid rgba(255,255,255,.18) }
-.b-outline:hover { border-color: var(--accent); color: var(--accent) }
+.btn-fill { background: var(--orange); color: #fff }
+.btn-fill:hover { background: var(--orange-deep); transform: translateY(-2px) }
+.btn-ghost { background: transparent; color: var(--white); border: 1px solid var(--line-d) }
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange) }
+.btn-bone { background: var(--ink); color: var(--white) }
+.btn-bone:hover { background: var(--ink-3) }
 
-/* ========== HEADER ========== */
-.hd {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: 18px 0;
-  transition: background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
-  border-bottom: 1px solid transparent;
+/* ===================== HEADER ===================== */
+.hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  transition: background .5s, backdrop-filter .5s;
 }
-.hd.scrolled {
-  background: rgba(10, 10, 10, .92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 12px 0;
-  border-bottom-color: rgba(255,255,255,.06);
+.hdr.pinned {
+  background: rgba(10,10,10,.88);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
 }
-.hd-inner { display: flex; align-items: center; justify-content: space-between }
+.hdr-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+}
 
 .logo {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: .06em;
-  color: var(--fg);
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-family: var(--f-display); font-weight: 800; font-size: 1rem;
+  letter-spacing: .04em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
 }
-.logo-accent { color: var(--accent) }
-.logo small {
-  font-weight: 400;
-  font-size: .55rem;
-  color: var(--muted);
-  letter-spacing: .04em;
-  display: block;
-  line-height: 1;
+.logo-pop {
+  font-weight: 400; font-size: .55rem;
+  letter-spacing: .15em; color: var(--muted-d);
+  margin-left: 2px;
 }
-.hd-nav { display: flex; gap: 28px; align-items: center }
-.hd-nav a {
-  font-size: .78rem;
-  font-weight: 500;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--muted);
+
+.nav { display: flex; gap: 28px; align-items: center }
+.nav a {
+  font-family: var(--f-display); font-size: .68rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted-d); font-weight: 600;
   transition: color .3s;
 }
-.hd-nav a:hover { color: var(--fg) }
-.hd-cta {
-  background: var(--accent-action);
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 4px;
-  font-family: var(--sans);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-weight: 600;
+.nav a:hover { color: var(--white) }
+.nav-cta {
+  background: var(--orange); color: #fff; padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--f-display); font-size: .62rem; letter-spacing: .08em;
+  text-transform: uppercase; font-weight: 700;
   transition: background .3s;
 }
-.hd-cta:hover { background: var(--accent-action-hover) }
-.hd-nav .hd-cta { color: #fff }
+.nav-cta:hover { background: var(--orange-deep) }
 
-.burger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 6px;
-}
-.burger span { width: 22px; height: 2px; background: var(--fg); transition: transform .3s, opacity .3s }
+.burger { display: none; background: none; border: none; cursor: pointer; padding: 6px; flex-direction: column; gap: 5px }
+.burger span { width: 22px; height: 2px; background: var(--white); transition: transform .3s, opacity .3s }
 
-/* MOBILE NAV */
 .mob-nav {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 10, 10, .98);
-  z-index: 99;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .4s;
+  position: fixed; inset: 0; background: rgba(10,10,10,.98); z-index: 99;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
 }
 .mob-nav.open { opacity: 1; pointer-events: all }
 .mob-nav a {
-  font-family: var(--sans);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--fg);
-  transition: color .3s;
+  font-family: var(--f-display); font-size: 1.3rem; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--white); transition: color .3s;
 }
-.mob-nav a:hover { color: var(--accent) }
-.mob-nav a.b-accent,
-.mob-nav a.b-accent:hover {
-  color: #fff;
-  font-size: .8rem;
-  letter-spacing: .06em;
-}
+.mob-nav a:hover { color: var(--orange) }
 
-/* ========== HERO ========== */
+/* ===================== HERO ===================== */
 .hero {
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: flex-end;
   overflow: hidden;
-  padding-top: 72px;
+  padding: 0 0 80px;
 }
 .hero-bg { position: absolute; inset: 0; z-index: 0 }
 .hero-bg video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(.3) contrast(1.15) saturate(.85);
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.2) contrast(1.2) saturate(.7);
 }
 .hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.62) 50%, rgba(10,10,10,.45) 100%);
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, var(--ink) 0%, transparent 40%),
+    linear-gradient(160deg, rgba(10,10,10,.8) 0%, transparent 60%);
 }
 
-/* Racing stripe accent */
-.hero-bg::before {
-  content: '';
-  position: absolute;
-  right: -60px;
-  top: 0;
-  width: 180px;
-  height: 100%;
-  background: linear-gradient(180deg, var(--accent) 0%, rgba(255,85,0,.15) 100%);
-  transform: skewX(-8deg);
-  z-index: 1;
-  opacity: .25;
-}
+.hero-content { position: relative; z-index: 2; width: 100% }
 
-.hero-inner { position: relative; z-index: 2; padding: 60px 20px; max-width: 680px }
-
-.hero-tag {
-  font-family: var(--sans);
-  font-size: .75rem;
-  font-weight: 500;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.hero-tag::before {
-  content: '';
-  width: 36px;
-  height: 2px;
-  background: var(--accent);
-}
-
-.hero h1 {
-  font-family: var(--display);
-  font-size: clamp(2.8rem, 6vw, 4.8rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: .95;
-  letter-spacing: .02em;
+.hero-loc {
+  font-family: var(--f-display); font-size: .65rem;
+  font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted-d);
   margin-bottom: 24px;
-  text-wrap: balance;
-}
-
-.hero-p {
-  color: rgba(235,235,235,.88);
-  font-size: 1.05rem;
-  max-width: 500px;
-  margin-bottom: 36px;
-  line-height: 1.7;
-}
-.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px }
-
-.hero-badges { display: flex; gap: 28px; flex-wrap: wrap }
-.hb {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .82rem;
-  color: rgba(235,235,235,.78);
-  letter-spacing: .01em;
-}
-.hb svg { flex-shrink: 0 }
-
-.hero-scroll {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  font-size: .6rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.hero-scroll::after {
-  content: '';
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(to bottom, var(--muted), transparent);
-}
-
-/* ========== BRANDS ========== */
-.brands {
-  padding: 44px 0;
-  border-top: 1px solid rgba(255,255,255,.05);
-  border-bottom: 1px solid rgba(255,255,255,.05);
   overflow: hidden;
 }
-.brands-track {
-  display: flex;
-  gap: 56px;
-  width: max-content;
+.hero-loc span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform .8s var(--ease);
 }
-.brand-item {
-  font-family: var(--display);
-  font-size: 1.3rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-  opacity: .55;
+.hero.loaded .hero-loc span { transform: translateY(0) }
+
+.reveal-line {
+  overflow: hidden;
+  display: block;
+}
+.reveal-line span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform .9s var(--ease);
+}
+.hero.loaded .reveal-line span { transform: translateY(0) }
+.hero.loaded .reveal-line:nth-child(2) span { transition-delay: .1s }
+
+.hero h1 {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  text-transform: uppercase; line-height: .88;
+  letter-spacing: -.03em;
+  margin-bottom: 28px;
+}
+.hero h1 .accent { color: var(--orange) }
+
+.hero-sub {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .7s .4s, transform .7s .4s var(--ease);
+}
+.hero.loaded .hero-sub { opacity: 1; transform: translateY(0) }
+
+.hero-sub p {
+  font-size: .95rem; color: var(--muted-d);
+  max-width: 440px; line-height: 1.7; margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .7s .6s, transform .7s .6s var(--ease);
+}
+.hero.loaded .hero-actions { opacity: 1; transform: translateY(0) }
+
+.hero-pills {
+  display: flex; gap: 24px; flex-wrap: wrap; margin-top: 48px;
+  padding-top: 28px; border-top: 1px solid var(--line-d);
+  opacity: 0;
+  transition: opacity .7s .8s;
+}
+.hero.loaded .hero-pills { opacity: 1 }
+.hero-pill {
+  font-family: var(--f-display); font-size: .62rem;
+  font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted-d);
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-pill::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--orange); border-radius: 50%;
+}
+
+.hero-arrow {
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2; color: var(--orange);
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity .7s 1s;
+}
+.hero.loaded .hero-arrow { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-arrow { animation: nudge 2s var(--ease) infinite }
+}
+@keyframes nudge { 50% { transform: translateX(-50%) translateY(6px) } }
+
+/* ===================== MARQUEE ===================== */
+.marquee {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line-d);
+  overflow: hidden;
+}
+.marquee-track { display: flex; gap: 56px; width: max-content }
+.marquee-name {
+  font-family: var(--f-display); font-size: 1.1rem;
+  font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted-d); white-space: nowrap; opacity: .3;
   transition: opacity .3s, color .3s;
 }
-.brand-item:hover { opacity: 1; color: var(--accent) }
+.marquee-name:hover { opacity: 1; color: var(--orange) }
 
 @media (prefers-reduced-motion: no-preference) {
-  .brands-track { animation: marquee 28s linear infinite }
-  .brands-track:hover { animation-play-state: paused }
+  .marquee-track { animation: marquee 25s linear infinite }
+  .marquee-track:hover { animation-play-state: paused }
 }
 @keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
 
-/* ========== SECTION HEADERS ========== */
-.section-head { margin-bottom: 48px }
-.section-head h2 {
-  font-family: var(--display);
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  line-height: 1.1;
-  text-wrap: balance;
+/* ===================== SCROLL REVEAL ===================== */
+.sr {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
 }
-.section-head h2 .accent-line {
-  display: block;
-  color: var(--accent);
-}
-.section-sub {
-  color: var(--muted);
-  max-width: 520px;
-  font-size: .95rem;
-  margin-top: 14px;
-  line-height: 1.65;
-}
+.sr.vis { opacity: 1; transform: translateY(0) }
+.sr-d1 { transition-delay: .08s }
+.sr-d2 { transition-delay: .16s }
+.sr-d3 { transition-delay: .24s }
 
-/* ========== FEATURED ========== */
-.feat-grid {
+/* ===================== SECTIONS ===================== */
+.sec { padding-block: 120px }
+.sec--bone { background: var(--bone); color: var(--ink) }
+
+.sec-num {
+  font-family: var(--f-display); font-size: .65rem;
+  font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--muted-d);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec--bone .sec-num { color: var(--muted-l) }
+.sec-num::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--line-d); max-width: 60px;
+}
+.sec--bone .sec-num::after { background: var(--line-l) }
+
+.sec-head { margin-bottom: 48px }
+.sec-head h2 {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  text-transform: uppercase; letter-spacing: -.02em;
+  line-height: .94; text-wrap: balance;
+}
+.sec-sub {
+  color: var(--muted-d); max-width: 460px;
+  font-size: .88rem; margin-top: 14px; line-height: 1.7;
+}
+.sec--bone .sec-sub { color: var(--muted-l) }
+
+/* ===================== COLLECTION ===================== */
+.collection-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  height: 580px;
-  gap: 16px;
-  margin-top: 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
-.feat-card {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
+.collection-item {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 3/4;
   cursor: pointer;
-  min-height: 280px;
 }
-.feat-card:first-child {
-  grid-row: 1 / 3;
-  min-height: 580px;
+.collection-item:first-child {
+  grid-column: 1 / 3; grid-row: 1 / 3;
+  aspect-ratio: auto;
 }
-.feat-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.collection-item img {
+  width: 100%; height: 100%; object-fit: cover;
   transition: transform .6s var(--ease);
 }
-.feat-card:hover .feat-card-img { transform: scale(1.04) }
-.feat-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.2) 45%, transparent 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px;
+.collection-item:hover img { transform: scale(1.04) }
+.collection-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,.9) 0%, transparent 50%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 24px;
+  opacity: 0; transition: opacity .4s var(--ease);
 }
-.feat-card-brand {
-  font-family: var(--sans);
-  font-size: .65rem;
-  font-weight: 500;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 6px;
+.collection-item:hover .collection-ov { opacity: 1 }
+.collection-num {
+  font-family: var(--f-display); font-size: .6rem;
+  font-weight: 700; letter-spacing: .1em; color: var(--orange);
+  margin-bottom: 4px;
 }
-.feat-card-name {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  line-height: 1.1;
+.collection-label {
+  font-family: var(--f-display); font-size: .85rem;
+  font-weight: 800; text-transform: uppercase;
+  letter-spacing: .02em; line-height: 1.1;
 }
-.feat-card:first-child .feat-card-name { font-size: 2rem }
-.feat-card-specs { font-size: .82rem; color: var(--muted); margin-top: 8px }
-.feat-card-price {
-  font-family: var(--display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-top: 10px;
-  font-variant-numeric: tabular-nums;
+.collection-sub {
+  font-size: .7rem; color: var(--muted-d); margin-top: 4px;
 }
-.feat-card-btn {
-  margin-top: 14px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .35s var(--ease), transform .35s var(--ease);
-}
-.feat-card:hover .feat-card-btn { opacity: 1; transform: translateY(0) }
 
-/* ========== CATALOG ========== */
-.cat-filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 36px;
+/* ===================== CATALOG ===================== */
+.filters {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px;
 }
-.cat-f {
-  font-family: var(--sans);
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+.fil {
+  font-family: var(--f-display); font-size: .62rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
   padding: 10px 20px;
-  border: 1px solid rgba(255,255,255,.1);
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  border-radius: 4px;
+  border: 1px solid var(--line-l); background: transparent;
+  color: var(--muted-l); cursor: pointer; border-radius: var(--radius-sm);
   transition: background .25s, color .25s, border-color .25s;
 }
-.cat-f.active, .cat-f:hover {
-  background: var(--accent-action);
-  color: #fff;
-  border-color: var(--accent-action);
+.fil.on, .fil:hover { background: var(--ink); color: var(--white); border-color: var(--ink) }
+.sec:not(.sec--bone) .fil {
+  border-color: var(--line-d); color: var(--muted-d);
+}
+.sec:not(.sec--bone) .fil.on,
+.sec:not(.sec--bone) .fil:hover {
+  background: var(--orange); color: var(--white); border-color: var(--orange);
 }
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
 }
 
-.pc {
-  background: var(--surface);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: transform .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
-  border: 1px solid rgba(255,255,255,.04);
+.card {
+  background: var(--paper); border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line-l);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.pc:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 85, 0, .2);
-  background: var(--surface-h);
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -12px rgba(0,0,0,.12);
 }
-.pc-img-wrap {
-  position: relative;
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  background: #0d0d0d;
+.card-img {
+  position: relative; aspect-ratio: 4/3; overflow: hidden;
+  background: var(--bone-2);
 }
-.pc-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s var(--ease);
+.card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s var(--ease);
 }
-.pc:hover .pc-img { transform: scale(1.04) }
-.pc-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-family: var(--sans);
-  font-size: .65rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  background: var(--accent-action);
-  color: #fff;
-  border-radius: 3px;
-  font-weight: 500;
+.card:hover .card-img img { transform: scale(1.04) }
+.card-badge {
+  position: absolute; top: 10px; left: 10px;
+  font-family: var(--f-display); font-size: .55rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 6px;
+  color: var(--white);
 }
-.pc-body { padding: 20px }
-.pc-brand {
-  font-family: var(--sans);
-  font-size: .6rem;
-  font-weight: 500;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-.pc-name {
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-.pc-specs {
-  font-size: .82rem;
-  color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.5;
-}
-.pc-desc {
-  font-size: .82rem;
-  color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.55;
-  display: none;
-}
-.pc-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,.06);
-}
-.pc-price {
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-.pc-price small {
-  display: block;
-  font-size: .7rem;
-  color: var(--muted);
-  font-weight: 400;
-  margin-top: 2px;
-  font-variant-numeric: tabular-nums;
-}
-.pc-btn {
-  background: var(--accent-action);
-  color: #fff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 4px;
-  font-family: var(--sans);
-  font-size: .72rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .25s;
-}
-.pc-btn:hover { background: var(--accent-action-hover) }
+.card-badge--featured { background: var(--orange) }
+.card-badge--new { background: var(--ink) }
 
-/* ========== FINANCING ========== */
-.fin {
-  background: var(--surface);
-  border-top: 1px solid rgba(255,255,255,.05);
-  border-bottom: 1px solid rgba(255,255,255,.05);
+.card-body { padding: 20px }
+.card-brand {
+  font-family: var(--f-display); font-size: .58rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 2px;
 }
-.fin-grid {
+.card-name {
+  font-family: var(--f-display); font-size: 1rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: -.01em;
+  color: var(--ink); line-height: 1.1;
+}
+.card-specs {
+  font-size: .75rem; color: var(--muted-l);
+  margin-top: 8px; line-height: 1.5;
+}
+.card-desc {
+  font-size: .78rem; color: var(--muted-l);
+  margin-top: 8px; line-height: 1.55; display: none;
+}
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-l);
+}
+.card-price {
+  font-family: var(--f-display); font-size: 1.05rem;
+  font-weight: 800; font-stretch: 112%;
+  letter-spacing: -.02em; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.card-price small {
+  display: block; font-size: .6rem; color: var(--muted-l);
+  font-weight: 500; margin-top: 1px;
+  font-variant-numeric: tabular-nums; font-stretch: 100%;
+}
+.card-btn {
+  background: var(--ink); color: var(--white); border: none;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  font-family: var(--f-display); font-size: .58rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; transition: background .25s;
+}
+.card-btn:hover { background: var(--orange) }
+
+/* ===================== FEATURED ===================== */
+.feat-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: start;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
 }
-.fin-features { display: grid; gap: 28px }
-.fin-f { display: flex; gap: 16px; align-items: flex-start }
-.fin-f-ic {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: var(--accent-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.feat-card {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; min-height: 240px;
 }
-.fin-f h3 {
-  font-family: var(--sans);
-  font-size: .9rem;
-  letter-spacing: 0;
-  margin-bottom: 4px;
-  font-weight: 600;
+.feat-card:first-child { grid-row: 1 / 3; min-height: 520px }
+.feat-card-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s var(--ease);
 }
-.fin-f p { font-size: .85rem; color: var(--muted); line-height: 1.55 }
+.feat-card:hover .feat-card-img { transform: scale(1.03) }
+.feat-card-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.1) 50%, transparent);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px;
+}
+.feat-card-brand {
+  font-family: var(--f-display); font-size: .55rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 4px;
+}
+.feat-card-name {
+  font-family: var(--f-display); font-size: 1.2rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: -.01em; line-height: 1.05;
+}
+.feat-card:first-child .feat-card-name { font-size: 2rem }
+.feat-card-specs {
+  font-size: .68rem; color: var(--muted-d); margin-top: 6px;
+}
+.feat-card-price {
+  font-family: var(--f-display); font-size: 1rem; font-weight: 800;
+  font-stretch: 112%; letter-spacing: -.02em;
+  color: var(--orange); margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.feat-card-cta {
+  margin-top: 12px; opacity: 0; transform: translateY(6px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.feat-card:hover .feat-card-cta { opacity: 1; transform: translateY(0) }
 
-.fin-cta {
-  background: linear-gradient(145deg, var(--accent-action), #A83A00);
-  border-radius: 12px;
-  padding: 44px;
-  text-align: center;
+/* ===================== FINANCING ===================== */
+.fin-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
 }
-.fin-cta h3 {
-  font-family: var(--display);
-  font-size: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  margin-bottom: 10px;
-  font-weight: 700;
-  text-wrap: balance;
+.fin-steps { display: grid; gap: 28px }
+.fin-step {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 20px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line-d);
+  transition: border-color .3s;
 }
-.fin-cta p {
-  color: rgba(255,255,255,.8);
-  margin-bottom: 24px;
-  font-size: .88rem;
-  line-height: 1.6;
+.fin-step:hover { border-color: var(--orange) }
+.fin-step-num {
+  font-family: var(--f-display); font-size: .65rem;
+  font-weight: 800; color: var(--orange);
+  min-width: 20px;
 }
+.fin-step h3 {
+  font-family: var(--f-display); font-size: .82rem;
+  font-weight: 800; letter-spacing: .02em;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.fin-step p { font-size: .78rem; color: var(--muted-d); line-height: 1.55 }
+
+.fin-cta-box {
+  background: var(--orange); border-radius: var(--radius);
+  padding: 48px 36px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.fin-cta-box::before {
+  content: ''; position: absolute;
+  top: -40%; right: -20%; width: 180px; height: 180%;
+  background: rgba(255,255,255,.06); transform: rotate(12deg);
+}
+.fin-cta-box h3 {
+  font-family: var(--f-display); font-size: 1.5rem;
+  text-transform: uppercase; letter-spacing: -.01em;
+  font-weight: 800; text-wrap: balance;
+  position: relative; margin-bottom: 10px;
+}
+.fin-cta-box p {
+  color: rgba(255,255,255,.8); margin-bottom: 24px;
+  font-size: .85rem; line-height: 1.6; position: relative;
+}
+.fin-cta-box .btn { position: relative }
 
 .fin-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 32px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-top: 32px; position: relative;
 }
 .fin-stat { text-align: center }
-.fin-stat-num {
-  font-family: var(--display);
-  font-size: 1.9rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.fin-stat-n {
+  font-family: var(--f-display); font-size: 1.6rem;
+  font-weight: 800; font-variant-numeric: tabular-nums;
 }
-.fin-stat-label {
-  font-size: .7rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.8);
-  margin-top: 4px;
+.fin-stat-l {
+  font-size: .58rem; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(255,255,255,.55); margin-top: 2px;
+  font-family: var(--f-display); font-weight: 600;
 }
 
-/* ========== ABOUT ========== */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: center;
+/* ===================== ABOUT ===================== */
+.about-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
 }
 .about-text p {
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.7;
-  margin-bottom: 20px;
-  max-width: 520px;
+  color: var(--muted-d); font-size: .9rem; line-height: 1.75;
+  margin-bottom: 18px; max-width: 480px;
 }
-.about-features { display: grid; gap: 18px; margin-top: 28px }
-.af { display: flex; gap: 14px; align-items: flex-start }
-.af-ic {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--accent-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.about-feats { display: grid; gap: 16px; margin-top: 28px }
+.af { display: flex; gap: 12px; align-items: flex-start }
+.af-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--orange); flex-shrink: 0; margin-top: 5px;
 }
 .af h4 {
-  font-family: var(--sans);
-  font-size: .85rem;
-  letter-spacing: .01em;
-  margin-bottom: 2px;
-  font-weight: 600;
+  font-family: var(--f-display); font-size: .78rem;
+  font-weight: 800; letter-spacing: .02em;
+  text-transform: uppercase; margin-bottom: 2px;
 }
-.af p { font-size: .85rem; color: var(--muted) }
+.af p { font-size: .75rem; color: var(--muted-d) }
 
-.about-visual {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
+.about-img {
+  position: relative; border-radius: var(--radius); overflow: hidden;
   aspect-ratio: 4/5;
-  background: var(--surface);
 }
-.about-visual-inner {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  text-align: center;
-  background: linear-gradient(160deg, #141414 0%, #1c1c1c 50%, #141414 100%);
-  position: relative;
+.about-img img { width: 100%; height: 100%; object-fit: cover }
+.about-img-ov {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 32px;
+  background: linear-gradient(to top, rgba(10,10,10,.85), transparent);
 }
-/* Racing stripe on about card */
-.about-visual-inner::before {
-  content: '';
-  position: absolute;
-  left: -20px;
-  top: 0;
-  width: 80px;
-  height: 100%;
-  background: linear-gradient(180deg, var(--accent) 0%, rgba(255,85,0,.08) 100%);
-  transform: skewX(-8deg);
-  opacity: .2;
+.about-img-name {
+  font-family: var(--f-display); font-size: 2rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: .95;
 }
-.about-visual-inner .av-brand {
-  font-family: var(--display);
-  font-size: 2.8rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-  line-height: 1;
-  position: relative;
-}
-.about-visual-inner .av-brand-accent {
-  color: var(--accent);
-  display: block;
-}
-.about-visual-inner .av-location {
-  font-family: var(--display);
-  font-size: 1rem;
-  letter-spacing: .18em;
-  color: var(--muted);
-  margin-top: 12px;
-  position: relative;
-}
-.about-visual-inner .av-divider {
-  width: 48px;
-  height: 2px;
-  background: var(--accent);
-  margin: 24px 0;
-  position: relative;
-}
-.about-visual-inner .av-desc {
-  font-size: .82rem;
-  color: var(--muted);
-  max-width: 260px;
-  line-height: 1.6;
-  position: relative;
-}
-.about-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(255,85,0,.15);
-  border-radius: 12px;
-  pointer-events: none;
+.about-img-loc {
+  font-family: var(--f-display); font-size: .65rem; font-weight: 600;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--orange); margin-top: 8px;
 }
 
-/* COUNTERS */
 .counters {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 56px;
-  padding-top: 36px;
-  border-top: 1px solid rgba(255,255,255,.06);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px; margin-top: 56px; padding-top: 36px;
+  border-top: 1px solid var(--line-d);
 }
 .counter { text-align: center }
-.counter-num {
-  font-family: var(--display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+.counter-n {
+  font-family: var(--f-display); font-size: 2.2rem; font-weight: 800;
+  color: var(--orange); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
 }
-.counter-label {
-  font-size: .75rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 4px;
+.counter-l {
+  font-family: var(--f-display); font-size: .62rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted-d); margin-top: 2px;
 }
 
-/* ========== CONTACT ========== */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-}
-.contact-items { display: grid; gap: 24px }
-.cti { display: flex; gap: 16px; align-items: flex-start }
-.cti-ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--accent-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.cti h4 {
-  font-family: var(--sans);
-  font-size: .85rem;
-  letter-spacing: .01em;
-  margin-bottom: 4px;
-  font-weight: 600;
-}
-.cti p { font-size: .9rem; color: var(--muted); line-height: 1.5 }
-.cti a { color: var(--accent); transition: color .25s }
-.cti a:hover { color: var(--accent-d) }
-
-.contact-map-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* ===================== CONTACT ===================== */
+.contact-layout {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 48px; align-items: stretch;
 }
 .contact-map {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
-  aspect-ratio: 4 / 3;
-  min-height: 320px;
-  border: 1px solid rgba(255,255,255,.05);
+  min-height: 440px; overflow: hidden;
+  border: 1px solid rgba(10,10,10,.2); border-radius: var(--radius);
+  background: var(--ink-3);
 }
-.contact-map iframe { display: block; width: 100%; height: 100%; border: 0 }
-.contact-map-link { align-self: flex-start }
+.contact-map iframe {
+  display: block; width: 100%; height: 100%; min-height: 440px;
+  border: 0; filter: grayscale(1) invert(.88) contrast(.9);
+}
+.contact-info { display: flex; flex-direction: column; justify-content: center }
+.contact-info-title {
+  font-family: var(--f-display); font-size: 1rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;
+}
+.hours-list { list-style: none }
+.hours-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid rgba(10,10,10,.18);
+}
+.hours-list span { color: rgba(10,10,10,.72); font-size: .82rem; font-weight: 600 }
+.hours-list strong {
+  font-family: var(--f-display); font-size: .82rem; font-weight: 700;
+  text-align: right;
+}
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.contact-action {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 18px; border: 1px solid rgba(10,10,10,.25);
+  border-radius: 999px; background: rgba(10,10,10,.07); color: var(--ink);
+  font-family: var(--f-display); font-size: .68rem; font-weight: 700;
+  letter-spacing: .04em; transition: transform .25s, background .25s;
+}
+.contact-action:hover { transform: translateY(-2px); background: rgba(10,10,10,.13) }
+.contact-action--wa { background: var(--wa); border-color: var(--wa) }
+.contact-action--wa:hover { background: #20bd5a }
+.contact-address {
+  color: rgba(10,10,10,.72); font-size: .78rem; line-height: 1.6;
+  margin-top: 20px;
+}
 
-/* ========== FOOTER ========== */
-.foot {
-  padding: 48px 0 36px;
-  border-top: 1px solid rgba(255,255,255,.05);
-}
-.foot-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.foot-brand {
-  font-family: var(--display);
-  font-size: 1.1rem;
-  letter-spacing: .06em;
-}
-.foot-brand span { color: var(--accent) }
-.foot-links {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-}
-.foot-links a {
-  font-size: .8rem;
-  color: var(--muted);
-  letter-spacing: .04em;
-  transition: color .25s;
-}
-.foot-links a:hover { color: var(--accent) }
-.foot-copy {
-  width: 100%;
+.sec--contact { background: var(--orange); color: var(--ink) }
+.sec--contact .sec-num,
+.sec--contact .sec-sub { color: rgba(10,10,10,.72) }
+.sec--contact .sec-num::after { background: rgba(10,10,10,.22) }
+
+/* ===================== FINAL CTA ===================== */
+.final-cta {
+  padding: clamp(88px, 11vw, 144px) 0;
   text-align: center;
-  font-size: .75rem;
-  color: rgba(255,255,255,.55);
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.04);
+  border-top: 1px solid var(--line-d);
+}
+.final-cta-inner { max-width: 760px; margin: 0 auto }
+.final-cta h2 {
+  font-family: var(--f-display); font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.final-cta h2 span { color: var(--orange); font-style: italic }
+.final-cta p {
+  max-width: 560px; margin: 22px auto 34px;
+  color: var(--muted-d); font-size: .95rem; line-height: 1.7;
+}
+.final-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 17px 32px; border-radius: 999px;
+  background: var(--wa); color: var(--white);
+  font-family: var(--f-display); font-size: .8rem; font-weight: 700;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  box-shadow: 0 8px 26px rgba(37,211,102,.2);
+}
+.final-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(37,211,102,.3);
 }
 
-/* ========== WHATSAPP FLOAT ========== */
-.wa-float {
+/* ===================== FOOTER ===================== */
+.footer {
+  background: var(--ink); border-top: 1px solid var(--line-d);
+  padding: 0;
+}
+.foot-brand-wrap {
+  padding: 56px 24px; text-align: center;
+}
+.foot-logo {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  text-transform: uppercase; letter-spacing: -.03em;
+  color: var(--orange); opacity: .2; line-height: 1;
+}
+.foot-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px; border-top: 1px solid var(--line-d);
+  font-size: .62rem; color: var(--muted-d); flex-wrap: wrap; gap: 12px;
+  font-family: var(--f-display); font-weight: 500;
+  letter-spacing: .03em;
+}
+.foot-bottom a { color: var(--muted-d); transition: color .2s }
+.foot-bottom a:hover { color: var(--white) }
+.foot-links { display: flex; gap: 20px }
+.foot-links a {
+  font-size: .62rem; letter-spacing: .04em;
+  text-transform: uppercase; font-weight: 600;
+}
+.foot-back {
+  margin-left: auto; font-size: .62rem;
+  letter-spacing: .04em; text-transform: uppercase; font-weight: 600;
+}
+
+/* ===================== WHATSAPP ===================== */
+.wa {
   position: fixed;
   bottom: max(24px, env(safe-area-inset-bottom, 0px));
   right: max(24px, env(safe-area-inset-right, 0px));
-  z-index: 90;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 90; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--wa); display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 18px rgba(37,211,102,.3);
   transition: transform .3s, box-shadow .3s;
-  cursor: pointer;
 }
-.wa-float:hover {
-  transform: scale(1.08);
-  box-shadow: 0 6px 24px rgba(37,211,102,.4);
-}
+.wa:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(37,211,102,.4) }
 
-/* ========== TOAST ========== */
 .toast {
-  position: fixed;
-  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  position: fixed; bottom: calc(90px + env(safe-area-inset-bottom, 0px));
   right: max(24px, env(safe-area-inset-right, 0px));
-  z-index: 95;
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,.1);
-  color: var(--fg);
-  padding: 14px 24px;
-  border-radius: 8px;
-  font-size: .85rem;
-  transform: translateY(16px);
-  opacity: 0;
+  z-index: 95; background: var(--ink-3); border: 1px solid var(--line-d);
+  color: var(--white); padding: 14px 24px; border-radius: var(--radius-sm);
+  font-size: .82rem; transform: translateY(14px); opacity: 0;
   transition: transform .35s var(--ease), opacity .35s var(--ease);
-  pointer-events: none;
-  max-width: 300px;
+  pointer-events: none; max-width: 300px;
 }
 .toast.show { transform: translateY(0); opacity: 1 }
 
-/* ========== RESPONSIVE ========== */
-@media (min-width: 900px) { .pc-desc { display: block } }
+/* ===================== RESPONSIVE ===================== */
+@media (min-width: 900px) { .card-desc { display: block } }
 
+@media (max-width: 1024px) {
+  .feat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto }
+  .feat-card:first-child { grid-row: auto; min-height: 320px }
+  .collection-grid { grid-template-columns: repeat(2, 1fr) }
+  .collection-item:first-child { grid-column: 1 / -1; aspect-ratio: 16/9 }
+}
 @media (max-width: 900px) {
-  .hd-nav { display: none }
-  .burger { display: flex }
-  .contact-map {
-    aspect-ratio: auto;
-    height: clamp(260px, 55vw, 360px);
-    min-height: 0;
-  }
-  .feat-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-    height: auto;
-  }
-  .feat-card:first-child {
-    grid-row: auto;
-    min-height: 320px;
-  }
-  .fin-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px }
+  .nav { display: none } .burger { display: flex }
+  .fin-layout, .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 36px }
   .counters { grid-template-columns: repeat(2, 1fr) }
-  .hero-scroll { display: none }
-  .foot-inner { justify-content: center; text-align: center }
-  .foot-links { justify-content: center }
+  .sec { padding-block: 80px }
+  .foot-bottom { flex-direction: column; gap: 14px; text-align: center; padding: 18px var(--gutter) }
+  .foot-links { flex-wrap: wrap; justify-content: center; gap: 14px 18px }
+  .foot-back { margin-left: 0 }
+  .contact-map, .contact-map iframe { min-height: 360px }
 }
-
 @media (max-width: 600px) {
+  .hero { padding: 0 0 48px; min-height: 100vh; min-height: 100dvh }
+  .hero h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); margin-bottom: 20px }
+  .hero-loc { margin-bottom: 16px; font-size: .58rem }
+  .hero-sub p { font-size: .88rem; margin-bottom: 24px }
+  .hero-actions { flex-direction: column; gap: 10px }
+  .hero-actions .btn { width: 100%; justify-content: center; padding: 16px 32px }
+  .hero-pills { flex-direction: column; gap: 10px; margin-top: 32px; padding-top: 20px }
+  .hero-pill { font-size: .58rem }
+  .hero-arrow { display: none }
+
+  .sec { padding-block: 56px }
+  .sec-head { margin-bottom: 32px }
+  .sec-head h2 { font-size: clamp(1.5rem, 7vw, 2.2rem) }
+  .sec-sub { font-size: .82rem; margin-top: 10px }
+  .sec-num { font-size: .58rem; margin-bottom: 14px }
+
+  .collection-grid { grid-template-columns: 1fr; gap: 6px }
+  .collection-item { aspect-ratio: 16/10 }
+  .collection-item:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16/10 }
+  .collection-ov { opacity: 1; padding: 16px }
+
   .feat-grid { grid-template-columns: 1fr }
-  .feat-card:first-child { min-height: 300px }
+  .feat-card { min-height: 220px }
+  .feat-card:first-child { min-height: 260px }
+  .feat-card-ov { padding: 20px }
+  .feat-card-name { font-size: 1rem }
+  .feat-card:first-child .feat-card-name { font-size: 1.4rem }
+  .feat-card-cta { opacity: 1; transform: none }
+
   .cat-grid { grid-template-columns: 1fr }
-  .hero h1 { font-size: clamp(2.2rem, 8vw, 3rem) }
-  .hero-badges { flex-direction: column; gap: 12px }
-  .fin-stats { grid-template-columns: 1fr }
-  .fin-cta { padding: 32px 24px }
-  .section { padding-block: 72px 72px }
+  .card-body { padding: 16px }
+  .card-foot { flex-wrap: wrap; gap: 12px }
+  .card-price { font-size: .95rem }
+  .card-btn { width: 100%; text-align: center; justify-content: center; display: flex; padding: 12px 20px }
+
+  .fin-step { padding: 16px }
+  .fin-cta-box { padding: 28px 20px }
+  .fin-cta-box h3 { font-size: 1.2rem }
+  .fin-stats { grid-template-columns: repeat(3, 1fr); gap: 8px }
+  .fin-stat-n { font-size: 1.3rem }
+
+  .about-feats { gap: 14px }
+  .about-img { aspect-ratio: 3/4 }
+  .about-img-ov { padding: 20px }
+  .about-img-name { font-size: 1.5rem }
+  .counters { gap: 16px; margin-top: 40px; padding-top: 28px }
+  .counter-n { font-size: 1.8rem }
+
+  .contact-map, .contact-map iframe { min-height: 300px }
+
+  .foot-brand-wrap { padding: 36px 16px }
+  .foot-logo { font-size: clamp(2rem, 10vw, 3rem) }
+  .foot-bottom { padding: 16px var(--gutter) calc(20px + 64px); padding-right: calc(var(--gutter) + 64px); font-size: .58rem }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px }
+  .foot-links a { font-size: .56rem }
+  .foot-back { margin-bottom: 8px }
 }
 
-/* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .hero-bg video { filter: brightness(.3) contrast(1.1) }
+  .sr { opacity: 1; transform: none }
+  .hero.loaded .reveal-line span,
+  .hero.loaded .hero-loc span { transform: translateY(0) }
+  .hero-sub, .hero-actions, .hero-pills, .hero-arrow { opacity: 1; transform: none }
 }
 </style>
 </head>
@@ -972,182 +862,205 @@ button:focus-visible, a:focus-visible {
 
 <a href="#main" class="skip-link">Ir al contenido principal</a>
 
-<!-- HEADER -->
-<header class="hd" id="hd">
-<div class="mx hd-inner">
+<header class="hdr pinned" id="hdr">
+<div class="wrap hdr-inner">
   <a href="#" class="logo" aria-label="Botello Motors Pop - Inicio">
-    <div>BOTELLO <span class="logo-accent">MOTORS</span><small>Puerto Plata, RD</small></div>
+    Botello Motors<span class="logo-pop">Pop</span>
   </a>
-  <nav class="hd-nav" aria-label="Navegacion principal">
+  <nav class="nav" aria-label="Navegacion principal">
     <a href="#inicio">Inicio</a>
-    <a href="#marcas">Marcas</a>
     <a href="#catalogo">Catalogo</a>
     <a href="#financiamiento">Financiamiento</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
-    <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="hd-cta">WhatsApp</a>
+    <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="nav-cta">WhatsApp</a>
   </nav>
-  <button class="burger" aria-label="Abrir menu de navegacion" aria-expanded="false" id="burger-btn">
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" id="burger-btn">
     <span></span><span></span><span></span>
   </button>
 </div>
 </header>
 
-<!-- MOBILE NAV -->
-<nav class="mob-nav" id="mob-nav" aria-label="Navegacion movil" role="navigation">
+<nav class="mob-nav" id="mob-nav" aria-label="Navegacion movil">
   <a href="#inicio">Inicio</a>
-  <a href="#marcas">Marcas</a>
   <a href="#catalogo">Catalogo</a>
   <a href="#financiamiento">Financiamiento</a>
   <a href="#nosotros">Nosotros</a>
   <a href="#contacto">Contacto</a>
-  <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="btn b-accent">WhatsApp</a>
+  <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="btn btn-fill">WhatsApp</a>
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="inicio">
+<section class="hero loaded" id="inicio">
   <div class="hero-bg">
-    <video autoplay muted loop playsinline aria-hidden="true">
+    <video autoplay="" muted="" loop="" playsinline="" aria-hidden="true">
       <source src="https://videos.pexels.com/video-files/4922591/4922591-hd_1920_1080_30fps.mp4" type="video/mp4">
     </video>
   </div>
-  <div class="hero-inner mx">
-    <div class="hero-tag" aria-hidden="true">Distribuidores Autorizados</div>
-    <h1>Potencia y libertad sobre dos ruedas</h1>
-    <p class="hero-p">Distribuidores oficiales de Benelli, Kayo, Keeway y KYM en Puerto Plata. Motocicletas, ATVs, scooters y accesorios con garantia y financiamiento.</p>
-    <div class="hero-cta">
-      <a href="#catalogo" class="btn b-accent">Ver catalogo</a>
-      <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="btn b-outline">Contactanos</a>
+  <div class="hero-content wrap">
+    <div class="hero-loc"><span>Puerto Plata, Republica Dominicana</span></div>
+    <h1>
+      <span class="reveal-line"><span>Potencia y libertad</span></span>
+      <span class="reveal-line"><span>sobre dos <span class="accent">ruedas.</span></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p>Distribuidores oficiales de Benelli, Kayo, Keeway y KYM en Puerto Plata. Motocicletas, ATVs, scooters y accesorios con garantia y financiamiento.</p>
     </div>
-    <div class="hero-badges">
-      <div class="hb">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-        Garantia oficial
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn btn-fill">Ver catalogo</a>
+      <a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="btn btn-ghost">Contactanos</a>
+    </div>
+    <div class="hero-pills">
+      <span class="hero-pill">Garantia oficial</span>
+      <span class="hero-pill">Financiamiento disponible</span>
+      <span class="hero-pill">Envio nacional</span>
+    </div>
+  </div>
+  <div class="hero-arrow" aria-hidden="true">↓</div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<section class="marquee" aria-label="Marcas que distribuimos">
+<div class="marquee-track">
+  <span class="marquee-name">Benelli</span><span class="marquee-name">Kayo</span>
+  <span class="marquee-name">Keeway</span><span class="marquee-name">KYM</span>
+  <span class="marquee-name">LS2</span><span class="marquee-name">SHAD</span>
+  <span class="marquee-name" aria-hidden="true">Benelli</span><span class="marquee-name" aria-hidden="true">Kayo</span>
+  <span class="marquee-name" aria-hidden="true">Keeway</span><span class="marquee-name" aria-hidden="true">KYM</span>
+  <span class="marquee-name" aria-hidden="true">LS2</span><span class="marquee-name" aria-hidden="true">SHAD</span>
+  <span class="marquee-name" aria-hidden="true">Benelli</span><span class="marquee-name" aria-hidden="true">Kayo</span>
+  <span class="marquee-name" aria-hidden="true">Keeway</span><span class="marquee-name" aria-hidden="true">KYM</span>
+  <span class="marquee-name" aria-hidden="true">LS2</span><span class="marquee-name" aria-hidden="true">SHAD</span>
+</div>
+</section>
+
+<main id="main">
+
+<!-- COLLECTION -->
+<section class="sec">
+<div class="wrap">
+  <div class="sec-head sr vis">
+    <div class="sec-num">(01) Coleccion</div>
+    <h2>Nuestros vehiculos,<br>tu proxima aventura.</h2>
+    <p class="sec-sub">Cada modelo que ves aqui esta disponible con garantia oficial y financiamiento directo.</p>
+  </div>
+  <div class="collection-grid sr sr-d1 vis">
+    <div class="collection-item">
+      <img src="https://images.pexels.com/photos/5015285/pexels-photo-5015285.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Motocicleta adventure en paisaje montanoso" loading="lazy">
+      <div class="collection-ov">
+        <div class="collection-num">01</div>
+        <div class="collection-label">Adventure</div>
+        <div class="collection-sub">Para los que buscan horizonte</div>
       </div>
-      <div class="hb">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-        Financiamiento disponible
+    </div>
+    <div class="collection-item">
+      <img src="https://images.pexels.com/photos/9358816/pexels-photo-9358816.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Motocross dirt bike en accion" loading="lazy">
+      <div class="collection-ov">
+        <div class="collection-num">02</div>
+        <div class="collection-label">Dirt Bikes</div>
+        <div class="collection-sub">Domina el terreno</div>
       </div>
-      <div class="hb">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Envio nacional
+    </div>
+    <div class="collection-item">
+      <img src="https://images.pexels.com/photos/15920488/pexels-photo-15920488.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="ATVs quad en naturaleza" loading="lazy">
+      <div class="collection-ov">
+        <div class="collection-num">03</div>
+        <div class="collection-label">ATVs</div>
+        <div class="collection-sub">Fuerza en cuatro ruedas</div>
+      </div>
+    </div>
+    <div class="collection-item">
+      <img src="https://images.pexels.com/photos/13685326/pexels-photo-13685326.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Scooter clasico en la calle" loading="lazy">
+      <div class="collection-ov">
+        <div class="collection-num">04</div>
+        <div class="collection-label">Scooters</div>
+        <div class="collection-sub">La ciudad a tu ritmo</div>
+      </div>
+    </div>
+    <div class="collection-item">
+      <img src="https://images.pexels.com/photos/28643521/pexels-photo-28643521.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Motocicleta sport en carretera" loading="lazy">
+      <div class="collection-ov">
+        <div class="collection-num">05</div>
+        <div class="collection-label">Street</div>
+        <div class="collection-sub">Estilo sobre asfalto</div>
       </div>
     </div>
   </div>
-  <div class="hero-scroll" aria-hidden="true">scroll</div>
-</section>
-
-<!-- BRANDS -->
-<section class="brands" id="marcas" aria-label="Marcas que distribuimos">
-<div class="brands-track">
-  <span class="brand-item">Benelli</span>
-  <span class="brand-item">Kayo</span>
-  <span class="brand-item">Keeway</span>
-  <span class="brand-item">KYM</span>
-  <span class="brand-item">LS2</span>
-  <span class="brand-item">SHAD</span>
-  <span class="brand-item" aria-hidden="true">Benelli</span>
-  <span class="brand-item" aria-hidden="true">Kayo</span>
-  <span class="brand-item" aria-hidden="true">Keeway</span>
-  <span class="brand-item" aria-hidden="true">KYM</span>
-  <span class="brand-item" aria-hidden="true">LS2</span>
-  <span class="brand-item" aria-hidden="true">SHAD</span>
-  <span class="brand-item" aria-hidden="true">Benelli</span>
-  <span class="brand-item" aria-hidden="true">Kayo</span>
-  <span class="brand-item" aria-hidden="true">Keeway</span>
-  <span class="brand-item" aria-hidden="true">KYM</span>
-  <span class="brand-item" aria-hidden="true">LS2</span>
-  <span class="brand-item" aria-hidden="true">SHAD</span>
 </div>
 </section>
 
 <!-- FEATURED -->
-<main id="main">
-<section class="section">
-<div class="mx">
-  <div class="section-head">
-    <h2>Vehiculos<span class="accent-line">destacados</span></h2>
-    <p class="section-sub">Los modelos mas solicitados del inventario, disponibles con financiamiento y entrega inmediata.</p>
+<section class="sec sec--bone">
+<div class="wrap">
+  <div class="sec-head sr vis">
+    <div class="sec-num">(02) Destacados</div>
+    <h2>Los mas solicitados.</h2>
+    <p class="sec-sub">Modelos con alta demanda, disponibles con financiamiento y entrega inmediata.</p>
   </div>
-  <div class="feat-grid" id="feat-grid"></div>
+  <div class="feat-grid sr sr-d1 vis" id="feat-grid"><article class="feat-card" data-product="Kayo K5 300cc" tabindex="0" role="button" aria-label="Consultar Kayo K5 300cc"><img class="feat-card-img" src="images/kayo-k5.jpg" alt="Kayo K5 300cc" width="600" height="750" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg,var(--bone),var(--bone-2))'"><div class="feat-card-ov"><div class="feat-card-brand">Kayo</div><h3 class="feat-card-name">K5 300cc</h3><div class="feat-card-specs">Motor 300cc 4T | Manual 6 vel | Ref. liquida</div><div class="feat-card-price">RD$ 290,000</div><span class="btn btn-fill feat-card-cta" style="font-size:.58rem;padding:10px 18px">Consultar ahora</span></div></article><article class="feat-card" data-product="Kayo AT110 Four Wheel" tabindex="0" role="button" aria-label="Consultar Kayo AT110 Four Wheel"><img class="feat-card-img" src="images/kayo-at110.jpg" alt="Kayo AT110 Four Wheel" width="600" height="750" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg,var(--bone),var(--bone-2))'"><div class="feat-card-ov"><div class="feat-card-brand">Kayo</div><h3 class="feat-card-name">AT110 Four Wheel</h3><div class="feat-card-specs">Motor 110cc 4T SOHC | Automatica | 103 Kg</div><div class="feat-card-price">RD$ 110,000</div><span class="btn btn-fill feat-card-cta" style="font-size:.58rem;padding:10px 18px">Consultar ahora</span></div></article><article class="feat-card" data-product="KYM Fratelli 125" tabindex="0" role="button" aria-label="Consultar KYM Fratelli 125"><img class="feat-card-img" src="images/kym-fratelli.jpg" alt="KYM Fratelli 125" width="600" height="750" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg,var(--bone),var(--bone-2))'"><div class="feat-card-ov"><div class="feat-card-brand">KYM</div><h3 class="feat-card-name">Fratelli 125</h3><div class="feat-card-specs">Motor 125cc 4T | CVT | 45-50 km/L</div><div class="feat-card-price">RD$ 125,000</div><span class="btn btn-fill feat-card-cta" style="font-size:.58rem;padding:10px 18px">Consultar ahora</span></div></article></div>
 </div>
 </section>
 
 <!-- CATALOG -->
-<section class="section" id="catalogo">
-<div class="mx">
-  <div class="section-head">
-    <h2>Catalogo<span class="accent-line">completo</span></h2>
-    <p class="section-sub">Toda nuestra gama de vehiculos y accesorios. Consulta disponibilidad via WhatsApp.</p>
+<section class="sec" id="catalogo" style="padding-top:0">
+<div class="wrap">
+  <div class="sec-head sr vis">
+    <div class="sec-num">(03) Inventario</div>
+    <h2>Catalogo completo.</h2>
+    <p class="sec-sub">Toda nuestra gama de vehiculos y accesorios. Consulta disponibilidad via WhatsApp.</p>
   </div>
-  <div class="cat-filters" id="cat-filters" role="group" aria-label="Filtrar por categoria"></div>
-  <div class="cat-grid" id="cat-grid"></div>
+  <div class="filters sr sr-d1 vis" id="filters" role="group" aria-label="Filtrar por categoria"><button class="fil on" data-cat="all" aria-pressed="true">Todos</button><button class="fil" data-cat="dirt" aria-pressed="false">Dirt Bikes</button><button class="fil" data-cat="atv" aria-pressed="false">ATVs</button><button class="fil" data-cat="scooter" aria-pressed="false">Scooters</button><button class="fil" data-cat="street" aria-pressed="false">Street</button><button class="fil" data-cat="adventure" aria-pressed="false">Adventure</button><button class="fil" data-cat="accesorios" aria-pressed="false">Accesorios</button></div>
+  <div class="cat-grid" id="cat-grid"><article class="card sr vis"><div class="card-img"><img src="images/kayo-k5.jpg" alt="Kayo K5 300cc" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Kayo&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;K5 300cc&lt;/div&gt;&lt;/div&gt;'"><span class="card-badge card-badge--featured">Destacado</span></div><div class="card-body"><div class="card-brand">Kayo</div><h3 class="card-name">K5 300cc</h3><div class="card-specs">Motor 300cc 4T | Manual 6 vel | Ref. liquida</div><div class="card-desc">Potencia, control y rendimiento sin limites. Motor de alto rendimiento con cilindrada 279.6cc y 4 valvulas.</div><div class="card-foot"><div class="card-price">RD$ 290,000<small>Inicial desde RD$ 87,000</small></div><button class="card-btn" data-product="Kayo K5 300cc">Consultar</button></div></div></article><article class="card sr vis"><div class="card-img"><img src="images/kayo-tt190r.jpg" alt="Kayo TT190R" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Kayo&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;TT190R&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">Kayo</div><h3 class="card-name">TT190R</h3><div class="card-specs">Motor 190cc 4T | Manual 5 vel | Arranque electrico</div><div class="card-desc">Enduro de alto rendimiento para terrenos extremos. Ligera, agil y construida para la aventura.</div><div class="card-foot"><div class="card-price">RD$ 185,000<small>Inicial desde RD$ 55,500</small></div><button class="card-btn" data-product="Kayo TT190R">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kayo-dirt150.jpg" alt="Kayo Dirt Bike 150" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Kayo&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Dirt Bike 150&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">Kayo</div><h3 class="card-name">Dirt Bike 150</h3><div class="card-specs">Motor 150cc 4T | Manual | Suspension reforzada</div><div class="card-desc">La entrada perfecta al mundo del off-road. Accesible y confiable para principiantes.</div><div class="card-foot"><div class="card-price">RD$ 22,000</div><button class="card-btn" data-product="Kayo Dirt Bike 150">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kayo-at110.jpg" alt="Kayo AT110 Four Wheel" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Kayo&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;AT110 Four Wheel&lt;/div&gt;&lt;/div&gt;'"><span class="card-badge card-badge--featured">Destacado</span></div><div class="card-body"><div class="card-brand">Kayo</div><h3 class="card-name">AT110 Four Wheel</h3><div class="card-specs">Motor 110cc 4T SOHC | Automatica | 103 Kg</div><div class="card-desc">ATV ideal para toda la familia con arranque electrico.</div><div class="card-foot"><div class="card-price">RD$ 110,000<small>Inicial desde RD$ 33,000</small></div><button class="card-btn" data-product="Kayo AT110 Four Wheel">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kayo-s70.jpg" alt="Kayo S70 2026" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Kayo&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;S70 2026&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">Kayo</div><h3 class="card-name">S70 2026</h3><div class="card-specs">Motor 70cc | Automatica | Para ninos y jovenes</div><div class="card-desc">Diseno seguro y facil de manejar para los mas jovenes.</div><div class="card-foot"><div class="card-price">RD$ 85,000<small>Inicial desde RD$ 25,500</small></div><button class="card-btn" data-product="Kayo S70 2026">Consultar</button></div></div></article><article class="card sr vis"><div class="card-img"><img src="images/kym-fratelli.jpg" alt="KYM Fratelli 125" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;KYM&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Fratelli 125&lt;/div&gt;&lt;/div&gt;'"><span class="card-badge card-badge--featured">Destacado</span></div><div class="card-body"><div class="card-brand">KYM</div><h3 class="card-name">Fratelli 125</h3><div class="card-specs">Motor 125cc 4T | CVT | 45-50 km/L</div><div class="card-desc">Diseno europeo, confort superior. Practica, comoda y eficiente para la ciudad.</div><div class="card-foot"><div class="card-price">RD$ 125,000<small>Inicial desde RD$ 7,500</small></div><button class="card-btn" data-product="KYM Fratelli 125">Consultar</button></div></div></article><article class="card sr vis"><div class="card-img"><img src="images/kym-cup-classic.jpg" alt="KYM Cup Classic 2025" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;KYM&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Cup Classic 2025&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">KYM</div><h3 class="card-name">Cup Classic 2025</h3><div class="card-specs">Motor 125cc 4T | CVT | Estilo clasico</div><div class="card-desc">Estilo clasico con libertad, comodidad y funcionalidad.</div><div class="card-foot"><div class="card-price">RD$ 118,000<small>Inicial desde RD$ 7,500</small></div><button class="card-btn" data-product="KYM Cup Classic 2025">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kym-rz130.jpg" alt="KYM RZ130" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;KYM&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;RZ130&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">KYM</div><h3 class="card-name">RZ130</h3><div class="card-specs">Motor 130cc 4T | CVT | Freno de disco</div><div class="card-desc">Agil y practica. Rendimiento confiable para tu movilidad diaria.</div><div class="card-foot"><div class="card-price">RD$ 115,000<small>Inicial desde RD$ 7,500</small></div><button class="card-btn" data-product="KYM RZ130">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kym-f5-sport.jpg" alt="KYM Italy F5 Sport" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;KYM&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Italy F5 Sport&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">KYM</div><h3 class="card-name">Italy F5 Sport</h3><div class="card-specs">Motor 125cc 4T | CVT | Deportiva</div><div class="card-desc">Estilo deportivo italiano con la eficiencia y economia que necesitas.</div><div class="card-foot"><div class="card-price">RD$ 120,000<small>Inicial desde RD$ 7,500</small></div><button class="card-btn" data-product="KYM Italy F5 Sport">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/kym-nova-150.jpg" alt="KYM Nova 150" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;KYM&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Nova 150&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">KYM</div><h3 class="card-name">Nova 150</h3><div class="card-specs">Motor 150cc 4T | Manual 5 vel | Freno de disco</div><div class="card-desc">Potencia y estilo en cada recorrido para las calles de la ciudad.</div><div class="card-foot"><div class="card-price">RD$ 95,000<small>Inicial desde RD$ 28,500</small></div><button class="card-btn" data-product="KYM Nova 150">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/benelli-trk502.jpg" alt="Benelli TRK 502" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;Benelli&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;TRK 502&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">Benelli</div><h3 class="card-name">TRK 502</h3><div class="card-specs">Motor 500cc Bicilindrico | Manual 6 vel | ABS</div><div class="card-desc">Tecnologia italiana para los viajes mas exigentes y las rutas mas largas.</div><div class="card-foot"><div class="card-price">RD$ 450,000<small>Inicial desde RD$ 135,000</small></div><button class="card-btn" data-product="Benelli TRK 502">Consultar</button></div></div></article><article class="card sr"><div class="card-img"><img src="images/ls2-mx437.jpg" alt="LS2 MX437 Fast Evo" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;LS2&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;MX437 Fast Evo&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">LS2</div><h3 class="card-name">MX437 Fast Evo</h3><div class="card-specs">Policarbonato | Interior removible y lavable</div><div class="card-desc">Casco off-road con resistencia, comodidad y estilo.</div><div class="card-foot"><div class="card-price">USD$ 200</div><button class="card-btn" data-product="LS2 MX437 Fast Evo">Consultar</button></div></div></article><article class="card sr vis"><div class="card-img"><img src="images/shad-sh40.jpg" alt="SHAD Top Case SH40" width="400" height="300" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML+='&lt;div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\'&gt;&lt;div style=\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\'&gt;SHAD&lt;/div&gt;&lt;div style=\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\'&gt;Top Case SH40&lt;/div&gt;&lt;/div&gt;'"></div><div class="card-body"><div class="card-brand">SHAD</div><h3 class="card-name">Top Case SH40</h3><div class="card-specs">40 litros | Cierre seguridad | Montaje universal</div><div class="card-desc">Almacenamiento seguro y aerodinamico para tus viajes.</div><div class="card-foot"><div class="card-price">USD$ 150</div><button class="card-btn" data-product="SHAD Top Case SH40">Consultar</button></div></div></article></div>
 </div>
 </section>
 
 <!-- FINANCING -->
-<section class="section fin" id="financiamiento">
-<div class="mx">
-  <div class="section-head">
-    <h2>Financiamiento<span class="accent-line">a tu medida</span></h2>
-    <p class="section-sub">Tu vehiculo al alcance con planes flexibles y accesibles.</p>
+<section class="sec" id="financiamiento">
+<div class="wrap">
+  <div class="sec-head sr vis">
+    <div class="sec-num">(04) Credito</div>
+    <h2>Te financiamos<br>nosotros. Sin bancos.</h2>
+    <p class="sec-sub">Tu vehiculo al alcance con planes flexibles y accesibles.</p>
   </div>
-  <div class="fin-grid">
-    <div class="fin-features">
-      <div class="fin-f">
-        <div class="fin-f-ic" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-        </div>
+  <div class="fin-layout">
+    <div class="fin-steps">
+      <div class="fin-step sr vis">
+        <div class="fin-step-num">01</div>
         <div>
           <h3>Inicial desde RD$7,500</h3>
           <p>Modelos seleccionados desde RD$7,500 de inicial para que puedas estrenar ya.</p>
         </div>
       </div>
-      <div class="fin-f">
-        <div class="fin-f-ic" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </div>
+      <div class="fin-step sr sr-d1 vis">
+        <div class="fin-step-num">02</div>
         <div>
           <h3>Hasta 24 cuotas</h3>
           <p>Planes de hasta 24 cuotas quincenales para que pagues comodo.</p>
         </div>
       </div>
-      <div class="fin-f">
-        <div class="fin-f-ic" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
+      <div class="fin-step sr sr-d2">
+        <div class="fin-step-num">03</div>
         <div>
           <h3>Aprobacion rapida</h3>
           <p>Proceso agil. Solo necesitas tu cedula y comprobante de ingresos.</p>
         </div>
       </div>
-      <div class="fin-f">
-        <div class="fin-f-ic" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-        </div>
+      <div class="fin-step sr sr-d3">
+        <div class="fin-step-num">04</div>
         <div>
           <h3>Garantia incluida</h3>
           <p>Garantia oficial del fabricante y soporte tecnico post-venta.</p>
         </div>
       </div>
     </div>
-    <div class="fin-cta">
+    <div class="fin-cta-box sr">
       <h3>Calcula tu plan</h3>
       <p>Contactanos por WhatsApp para una cotizacion personalizada con las mejores condiciones.</p>
-      <a href="https://wa.me/18098751161?text=Hola%2C%20me%20interesa%20un%20plan%20de%20financiamiento" target="_blank" rel="noopener" class="btn" style="background:#fff;color:var(--accent-action);font-weight:700">Solicitar cotizacion</a>
+      <a href="https://wa.me/18098751161?text=Hola%2C%20me%20interesa%20un%20plan%20de%20financiamiento" target="_blank" rel="noopener" class="btn btn-bone">Solicitar cotizacion</a>
       <div class="fin-stats">
-        <div class="fin-stat">
-          <div class="fin-stat-num" data-count="2488">0</div>
-          <div class="fin-stat-label">Clientes satisfechos</div>
-        </div>
-        <div class="fin-stat">
-          <div class="fin-stat-num" data-count="6">0</div>
-          <div class="fin-stat-label">Marcas oficiales</div>
-        </div>
-        <div class="fin-stat">
-          <div class="fin-stat-num" data-count="131">0</div>
-          <div class="fin-stat-label">Vehiculos entregados</div>
-        </div>
+        <div class="fin-stat"><div class="fin-stat-n" data-count="2488">0</div><div class="fin-stat-l">Clientes</div></div>
+        <div class="fin-stat"><div class="fin-stat-n" data-count="6">0</div><div class="fin-stat-l">Marcas</div></div>
+        <div class="fin-stat"><div class="fin-stat-n" data-count="131">0</div><div class="fin-stat-l">Entregas</div></div>
       </div>
     </div>
   </div>
@@ -1155,114 +1068,110 @@ button:focus-visible, a:focus-visible {
 </section>
 
 <!-- ABOUT -->
-<section class="section" id="nosotros">
-<div class="mx">
-  <div class="section-head">
-    <h2>Botello<span class="accent-line">Motors Pop</span></h2>
+<section class="sec" id="nosotros">
+<div class="wrap">
+  <div class="sec-head sr">
+    <div class="sec-num">(05) Nosotros</div>
+    <h2>Botello Motors Pop.</h2>
   </div>
-  <div class="about-grid">
-    <div class="about-text">
+  <div class="about-layout">
+    <div class="about-text sr vis">
       <p>Distribuidores autorizados de las marcas mas reconocidas en motocicletas, ATVs y scooters en Puerto Plata. Nos especializamos en vehiculos de calidad con las mejores condiciones de financiamiento de la region.</p>
       <p>Nuestra mision es poner al alcance de cada dominicano el vehiculo que necesita, con atencion personalizada, garantia oficial y el respaldo de las mejores marcas.</p>
-      <div class="about-features">
-        <div class="af">
-          <div class="af-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <div><h4>Distribuidores autorizados</h4><p>Benelli, Kayo, Keeway, KYM, LS2 y SHAD</p></div>
-        </div>
-        <div class="af">
-          <div class="af-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div><h4>Garantia oficial</h4><p>Respaldo directo del fabricante en cada vehiculo</p></div>
-        </div>
-        <div class="af">
-          <div class="af-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-          <div><h4>Atencion personalizada</h4><p>Equipo dedicado a encontrar tu vehiculo ideal</p></div>
-        </div>
-        <div class="af">
-          <div class="af-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 100 4h4a2 2 0 010 4H8M12 6v2m0 8v2"/></svg></div>
-          <div><h4>Financiamiento flexible</h4><p>Iniciales desde RD$7,500 con planes accesibles</p></div>
-        </div>
+      <div class="about-feats">
+        <div class="af"><div class="af-dot"></div><div><h4>Distribuidores autorizados</h4><p>Benelli, Kayo, Keeway, KYM, LS2 y SHAD</p></div></div>
+        <div class="af"><div class="af-dot"></div><div><h4>Garantia oficial</h4><p>Respaldo directo del fabricante en cada vehiculo</p></div></div>
+        <div class="af"><div class="af-dot"></div><div><h4>Atencion personalizada</h4><p>Equipo dedicado a encontrar tu vehiculo ideal</p></div></div>
+        <div class="af"><div class="af-dot"></div><div><h4>Financiamiento flexible</h4><p>Iniciales desde RD$7,500 con planes accesibles</p></div></div>
       </div>
     </div>
-    <div class="about-visual">
-      <div class="about-visual-inner">
-        <div class="av-brand">BOTELLO<span class="av-brand-accent">MOTORS</span></div>
-        <div class="av-location">Puerto Plata</div>
-        <div class="av-divider"></div>
-        <div class="av-desc">Distribuidores autorizados de las mejores marcas en motocicletas, ATVs y scooters</div>
+    <div class="about-img sr sr-d1 vis">
+      <img src="https://images.pexels.com/photos/28886564/pexels-photo-28886564.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Motociclista en carretera abierta" loading="lazy">
+      <div class="about-img-ov">
+        <div class="about-img-name">Botello<br>Motors</div>
+        <div class="about-img-loc">Puerto Plata, RD</div>
       </div>
     </div>
   </div>
-  <div class="counters" aria-label="Estadisticas de Botello Motors">
-    <div class="counter"><div class="counter-num" data-count="2488">0</div><div class="counter-label">Seguidores</div></div>
-    <div class="counter"><div class="counter-num" data-count="6">0</div><div class="counter-label">Marcas</div></div>
-    <div class="counter"><div class="counter-num" data-count="131">0</div><div class="counter-label">Publicaciones</div></div>
-    <div class="counter"><div class="counter-num" data-count="8">0</div><div class="counter-label">Anos de servicio</div></div>
+  <div class="counters sr vis">
+    <div class="counter"><div class="counter-n" data-count="2488">2,488</div><div class="counter-l">Seguidores</div></div>
+    <div class="counter"><div class="counter-n" data-count="6">6</div><div class="counter-l">Marcas</div></div>
+    <div class="counter"><div class="counter-n" data-count="131">131</div><div class="counter-l">Publicaciones</div></div>
+    <div class="counter"><div class="counter-n" data-count="8">8</div><div class="counter-l">Anos de servicio</div></div>
   </div>
 </div>
 </section>
 
 <!-- CONTACT -->
-<section class="section" id="contacto">
-<div class="mx">
-  <div class="section-head">
-    <h2>Contacto<span class="accent-line">y ubicacion</span></h2>
+<section class="sec sec--contact" id="contacto">
+<div class="wrap">
+  <div class="sec-head sr vis">
+    <div class="sec-num">(06) Visitanos</div>
+    <h2>Contacto y ubicacion.</h2>
   </div>
-  <div class="contact-grid">
-    <div class="contact-items">
-      <div class="cti">
-        <div class="cti-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div><h4>Ubicacion</h4><p>Av. Manolo Tavarez Justo #7<br>Puerto Plata, Rep.&nbsp;Dom.</p></div>
-      </div>
-      <div class="cti">
-        <div class="cti-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-        <div><h4>WhatsApp</h4><p><a href="https://wa.me/18098751161" target="_blank" rel="noopener">809-875-1161</a></p></div>
-      </div>
-      <div class="cti">
-        <div class="cti-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg></div>
-        <div><h4>Instagram</h4><p><a href="https://www.instagram.com/botellomotorspop/" target="_blank" rel="noopener" translate="no">@botellomotorspop</a></p></div>
-      </div>
-      <div class="cti">
-        <div class="cti-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <div><h4>Horario</h4><p>Lunes a sabado: 9:00&nbsp;AM &ndash; 6:00&nbsp;PM<br>Domingos: Cerrado</p></div>
-      </div>
+  <div class="contact-layout">
+    <div class="contact-map sr vis">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-70.6881648%2C19.7826053%2C-70.6734560%2C19.7859691&amp;layer=mapnik&amp;marker=19.7842249%2C-70.6808262" title="Mapa de Botello Motors Pop en Puerto Plata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
-    <div class="contact-map-wrap">
-      <div class="contact-map">
-        <iframe src="https://www.google.com/maps?q=Av.+Manolo+Tavarez+Justo+%237,+Puerto+Plata,+Republica+Dominicana&amp;z=16&amp;output=embed" title="Mapa de Botello Motors Pop en Puerto Plata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="contact-info sr sr-d1 vis">
+      <h3 class="contact-info-title">Horario de atención</h3>
+      <ul class="hours-list" aria-label="Horario de atención">
+        <li><span>Lunes</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Martes</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Miércoles</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Jueves</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Viernes</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Sábado</span><strong>9:00 AM — 6:00 PM</strong></li>
+        <li><span>Domingo</span><strong>Cerrado</strong></li>
+      </ul>
+      <div class="contact-actions">
+        <a class="contact-action" href="https://maps.google.com/?q=Av+Manolo+Tavarez+Justo+%237+Puerto+Plata+Dominican+Republic" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="contact-action contact-action--wa" href="https://wa.me/18098751161" target="_blank" rel="noopener">WhatsApp · 809-875-1161</a>
+        <a class="contact-action" href="https://www.instagram.com/botellomotorspop/" target="_blank" rel="noopener" translate="no">@botellomotorspop</a>
       </div>
-      <a href="https://maps.google.com/?q=Av+Manolo+Tavarez+Justo+Puerto+Plata+Dominican+Republic" target="_blank" rel="noopener" class="btn b-accent contact-map-link">Abrir en Google Maps</a>
+      <p class="contact-address">Av. Manolo Tavarez Justo #7, Puerto Plata, República Dominicana.</p>
     </div>
   </div>
 </div>
 </section>
+
+<section class="final-cta" aria-labelledby="final-cta-title">
+  <div class="wrap final-cta-inner">
+    <h2 id="final-cta-title">¿Listo para encontrar tu <span>vehículo ideal?</span></h2>
+    <p>Escríbenos por WhatsApp y te ayudamos a elegir tu próximo vehículo, con opciones de financiamiento y atención personalizada en Puerto Plata.</p>
+    <a class="final-cta-btn" href="https://wa.me/18098751161?text=Hola%2C%20quiero%20informacion%20sobre%20sus%20vehiculos%20y%20financiamiento" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+      Escríbenos por WhatsApp
+    </a>
+  </div>
+</section>
+
 </main>
 
-<!-- FOOTER -->
-<footer class="foot">
-<div class="mx">
-  <div class="foot-inner">
-    <div class="foot-brand">BOTELLO <span>MOTORS</span> POP</div>
+<footer class="footer">
+  <div class="foot-brand-wrap">
+    <div class="foot-logo">Botello Motors</div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 Botello Motors Pop. Puerto Plata, RD.</p>
     <div class="foot-links">
       <a href="#catalogo">Catalogo</a>
       <a href="#financiamiento">Financiamiento</a>
       <a href="https://wa.me/18098751161" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.instagram.com/botellomotorspop/" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <a href="#" class="foot-back">Volver arriba ↑</a>
   </div>
-  <p class="foot-copy">Av. Manolo Tavarez Justo #7, Puerto Plata, RD &middot; 809-875-1161 &middot; &copy; 2025 Botello Motors Pop</p>
-</div>
 </footer>
 
-<!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<a href="https://wa.me/18098751161" target="_blank" rel="noopener" class="wa" aria-label="Contactar por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
 </a>
 
-<!-- TOAST -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const PRODUCTS = [
+var PRODUCTS = [
   {id:1,name:'K5 300cc',brand:'Kayo',cat:'dirt',price:290000,initial:87000,img:'images/kayo-k5.jpg',specs:'Motor 300cc 4T | Manual 6 vel | Ref. liquida',desc:'Potencia, control y rendimiento sin limites. Motor de alto rendimiento con cilindrada 279.6cc y 4 valvulas.',featured:true},
   {id:2,name:'TT190R',brand:'Kayo',cat:'dirt',price:185000,initial:55500,img:'images/kayo-tt190r.jpg',specs:'Motor 190cc 4T | Manual 5 vel | Arranque electrico',desc:'Enduro de alto rendimiento para terrenos extremos. Ligera, agil y construida para la aventura.'},
   {id:3,name:'Dirt Bike 150',brand:'Kayo',cat:'dirt',price:22000,initial:null,img:'images/kayo-dirt150.jpg',specs:'Motor 150cc 4T | Manual | Suspension reforzada',desc:'La entrada perfecta al mundo del off-road. Accesible y confiable para principiantes.'},
@@ -1275,84 +1184,73 @@ const PRODUCTS = [
   {id:10,name:'Nova 150',brand:'KYM',cat:'street',price:95000,initial:28500,img:'images/kym-nova-150.jpg',specs:'Motor 150cc 4T | Manual 5 vel | Freno de disco',desc:'Potencia y estilo en cada recorrido para las calles de la ciudad.'},
   {id:11,name:'TRK 502',brand:'Benelli',cat:'adventure',price:450000,initial:135000,img:'images/benelli-trk502.jpg',specs:'Motor 500cc Bicilindrico | Manual 6 vel | ABS',desc:'Tecnologia italiana para los viajes mas exigentes y las rutas mas largas.'},
   {id:12,name:'MX437 Fast Evo',brand:'LS2',cat:'accesorios',price:null,priceusd:200,img:'images/ls2-mx437.jpg',specs:'Policarbonato | Interior removible y lavable',desc:'Casco off-road con resistencia, comodidad y estilo.'},
-  {id:13,name:'Top Case SH40',brand:'SHAD',cat:'accesorios',price:null,priceusd:150,img:'images/shad-sh40.jpg',specs:'40 litros | Cierre seguridad | Montaje universal',desc:'Almacenamiento seguro y aerodinamico para tus viajes.'},
+  {id:13,name:'Top Case SH40',brand:'SHAD',cat:'accesorios',price:null,priceusd:150,img:'images/shad-sh40.jpg',specs:'40 litros | Cierre seguridad | Montaje universal',desc:'Almacenamiento seguro y aerodinamico para tus viajes.'}
 ];
 
-const CATS = [
-  {key:'all',label:'Todos'},
-  {key:'dirt',label:'Dirt Bikes'},
-  {key:'atv',label:'ATVs'},
-  {key:'scooter',label:'Scooters'},
-  {key:'street',label:'Street'},
-  {key:'adventure',label:'Adventure'},
-  {key:'accesorios',label:'Accesorios'},
+var CATS = [
+  {key:'all',label:'Todos'},{key:'dirt',label:'Dirt Bikes'},{key:'atv',label:'ATVs'},
+  {key:'scooter',label:'Scooters'},{key:'street',label:'Street'},
+  {key:'adventure',label:'Adventure'},{key:'accesorios',label:'Accesorios'}
 ];
 
-let currentCat = 'all';
+var currentCat = 'all';
 
-function formatPrice(p) {
-  if (!p) return null;
-  return 'RD$' + p.toLocaleString('es-DO');
-}
+function fmtPrice(p) { return p ? 'RD$ ' + p.toLocaleString('es-DO') : null }
 
-function buildCard(p) {
-  const priceStr = p.price ? formatPrice(p.price) : (p.priceusd ? 'USD$' + p.priceusd : 'Consultar');
-  const initialStr = p.initial ? '<small>Inicial desde ' + formatPrice(p.initial) + '</small>' : '';
-  return '<article class="pc">' +
-    '<div class="pc-img-wrap">' +
-      '<img class="pc-img" src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" width="400" height="300" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.innerHTML+=\'<div style=\\\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center\\\'><div style=\\\'font-family:var(--display);font-size:1.2rem;letter-spacing:.06em;color:var(--accent)\\\'>' + p.brand + '</div><div style=\\\'font-family:var(--display);font-size:.8rem;letter-spacing:.04em;color:var(--muted);margin-top:4px\\\'>' + p.name + '</div></div>\'">' +
-      (p.featured ? '<span class="pc-badge">Destacado</span>' : '') +
+function mkCard(p) {
+  var pr = p.price ? fmtPrice(p.price) : (p.priceusd ? 'USD$ ' + p.priceusd : 'Consultar');
+  var ini = p.initial ? '<small>Inicial desde ' + fmtPrice(p.initial) + '</small>' : '';
+  var badge = p.featured ? '<span class="card-badge card-badge--featured">Destacado</span>' : '';
+  return '<article class="card sr">' +
+    '<div class="card-img">' +
+      '<img src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" width="400" height="300" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.innerHTML+=\'<div style=\\\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:var(--bone-2)\\\'><div style=\\\'font-family:var(--f-display);font-size:1rem;font-weight:800;letter-spacing:.04em;color:var(--orange)\\\'>' + p.brand + '</div><div style=\\\'font-family:var(--f-display);font-size:.7rem;color:var(--muted-l);margin-top:4px\\\'>' + p.name + '</div></div>\'">' +
+      badge +
     '</div>' +
-    '<div class="pc-body">' +
-      '<div class="pc-brand">' + p.brand + '</div>' +
-      '<h3 class="pc-name">' + p.name + '</h3>' +
-      '<div class="pc-specs">' + p.specs + '</div>' +
-      '<div class="pc-desc">' + p.desc + '</div>' +
-      '<div class="pc-bottom">' +
-        '<div class="pc-price">' + priceStr + initialStr + '</div>' +
-        '<button class="pc-btn" data-product="' + p.brand + ' ' + p.name + '">Consultar</button>' +
+    '<div class="card-body">' +
+      '<div class="card-brand">' + p.brand + '</div>' +
+      '<h3 class="card-name">' + p.name + '</h3>' +
+      '<div class="card-specs">' + p.specs + '</div>' +
+      '<div class="card-desc">' + p.desc + '</div>' +
+      '<div class="card-foot">' +
+        '<div class="card-price">' + pr + ini + '</div>' +
+        '<button class="card-btn" data-product="' + p.brand + ' ' + p.name + '">Consultar</button>' +
       '</div>' +
-    '</div>' +
-  '</article>';
+    '</div></article>';
 }
 
-function buildFeatCard(p) {
-  const priceStr = p.price ? formatPrice(p.price) : 'Consultar';
+function mkFeat(p) {
+  var pr = p.price ? fmtPrice(p.price) : 'Consultar';
   return '<article class="feat-card" data-product="' + p.brand + ' ' + p.name + '" tabindex="0" role="button" aria-label="Consultar ' + p.brand + ' ' + p.name + '">' +
-    '<img class="feat-card-img" src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" width="600" height="750" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(160deg,#141414,#1e1e1e)\'">' +
-    '<div class="feat-card-overlay">' +
+    '<img class="feat-card-img" src="' + p.img + '" alt="' + p.brand + ' ' + p.name + '" width="600" height="750" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(160deg,var(--bone),var(--bone-2))\'">' +
+    '<div class="feat-card-ov">' +
       '<div class="feat-card-brand">' + p.brand + '</div>' +
       '<h3 class="feat-card-name">' + p.name + '</h3>' +
       '<div class="feat-card-specs">' + p.specs + '</div>' +
-      '<div class="feat-card-price">' + priceStr + '</div>' +
-      '<span class="btn b-accent feat-card-btn" style="font-size:.65rem;padding:10px 20px">Consultar ahora</span>' +
-    '</div>' +
-  '</article>';
+      '<div class="feat-card-price">' + pr + '</div>' +
+      '<span class="btn btn-fill feat-card-cta" style="font-size:.58rem;padding:10px 18px">Consultar ahora</span>' +
+    '</div></article>';
 }
 
-function renderFeatured() {
-  document.getElementById('feat-grid').innerHTML = PRODUCTS.filter(function(p) { return p.featured; }).map(buildFeatCard).join('');
+function renderFeat() {
+  document.getElementById('feat-grid').innerHTML = PRODUCTS.filter(function(p){return p.featured}).map(mkFeat).join('');
 }
 
 function renderFilters() {
-  document.getElementById('cat-filters').innerHTML = CATS.map(function(c) {
-    return '<button class="cat-f' + (c.key === currentCat ? ' active' : '') + '" data-cat="' + c.key + '" aria-pressed="' + (c.key === currentCat) + '">' + c.label + '</button>';
+  document.getElementById('filters').innerHTML = CATS.map(function(c) {
+    return '<button class="fil' + (c.key===currentCat?' on':'') + '" data-cat="' + c.key + '" aria-pressed="' + (c.key===currentCat) + '">' + c.label + '</button>';
   }).join('');
 }
 
-function renderCatalog() {
-  var items = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(function(p) { return p.cat === currentCat; });
-  document.getElementById('cat-grid').innerHTML = items.map(buildCard).join('');
+function renderCat() {
+  var items = currentCat==='all' ? PRODUCTS : PRODUCTS.filter(function(p){return p.cat===currentCat});
+  document.getElementById('cat-grid').innerHTML = items.map(mkCard).join('');
+  initSR();
 }
 
-function filterCat(cat) {
-  currentCat = cat;
-  renderFilters();
-  renderCatalog();
-}
+function filterCat(cat) { currentCat=cat; renderFilters(); renderCat() }
 
 function consultarWA(product) {
-  var msg = encodeURIComponent('Hola, me interesa el ' + product + '. ¿Podrían darme más información sobre disponibilidad y precio?');
+  var msg = encodeURIComponent('Hola, me interesa el ' + product + '. ¿Podrían darme más información?');
   window.open('https://wa.me/18098751161?text=' + msg, '_blank');
   showToast('Redirigiendo a WhatsApp…');
 }
@@ -1361,74 +1259,82 @@ function showToast(msg) {
   var t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2500);
+  setTimeout(function(){t.classList.remove('show')}, 2500);
 }
 
-// EVENT DELEGATION
 document.addEventListener('click', function(e) {
-  var btn = e.target.closest('[data-product]');
-  if (btn) consultarWA(btn.getAttribute('data-product'));
-
-  var catBtn = e.target.closest('[data-cat]');
-  if (catBtn) filterCat(catBtn.getAttribute('data-cat'));
+  var p = e.target.closest('[data-product]');
+  if (p) consultarWA(p.getAttribute('data-product'));
+  var f = e.target.closest('[data-cat]');
+  if (f) filterCat(f.getAttribute('data-cat'));
 });
-
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter' || e.key === ' ') {
-    var btn = e.target.closest('.feat-card[data-product]');
-    if (btn) { e.preventDefault(); consultarWA(btn.getAttribute('data-product')); }
+  if (e.key==='Enter'||e.key===' ') {
+    var fc = e.target.closest('.feat-card[data-product]');
+    if (fc) { e.preventDefault(); consultarWA(fc.getAttribute('data-product')) }
   }
 });
 
-// BURGER MENU
 var burgerBtn = document.getElementById('burger-btn');
 var mobNav = document.getElementById('mob-nav');
-
 burgerBtn.addEventListener('click', function() {
-  var isOpen = mobNav.classList.toggle('open');
-  burgerBtn.setAttribute('aria-expanded', isOpen);
+  var open = mobNav.classList.toggle('open');
+  burgerBtn.setAttribute('aria-expanded', open);
 });
-
-mobNav.querySelectorAll('a').forEach(function(link) {
-  link.addEventListener('click', function() {
+mobNav.querySelectorAll('a').forEach(function(a) {
+  a.addEventListener('click', function() {
     mobNav.classList.remove('open');
-    burgerBtn.setAttribute('aria-expanded', 'false');
+    burgerBtn.setAttribute('aria-expanded','false');
   });
 });
 
-// HEADER SCROLL
-var hd = document.getElementById('hd');
+var hdr = document.getElementById('hdr');
 window.addEventListener('scroll', function() {
-  hd.classList.toggle('scrolled', window.scrollY > 50);
-}, { passive: true });
+  hdr.classList.toggle('pinned', window.scrollY > 60);
+}, {passive:true});
 
-// NUMBER COUNTERS
-function animateCounters() {
+var hero = document.querySelector('.hero');
+var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (prefersReduced) {
+  hero.classList.add('loaded');
+} else {
+  setTimeout(function() { hero.classList.add('loaded') }, 300);
+}
+
+function initSR() {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target) }
+    });
+  }, {threshold: .1, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.sr:not(.vis)').forEach(function(el) { obs.observe(el) });
+}
+
+function initCounters() {
   var obs = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
       if (e.isIntersecting) {
-        var el = e.target;
-        var target = parseInt(el.getAttribute('data-count'));
-        var current = 0;
-        var inc = Math.ceil(target / 60);
+        var el = e.target, target = parseInt(el.getAttribute('data-count'));
+        var current = 0, inc = Math.ceil(target/60);
         var timer = setInterval(function() {
           current += inc;
-          if (current >= target) { current = target; clearInterval(timer); }
+          if (current >= target) { current = target; clearInterval(timer) }
           el.textContent = current.toLocaleString('es-DO');
         }, 30);
         obs.unobserve(el);
       }
     });
-  }, { threshold: .5 });
-  document.querySelectorAll('[data-count]').forEach(function(el) { obs.observe(el); });
+  }, {threshold: .5});
+  document.querySelectorAll('[data-count]').forEach(function(el) { obs.observe(el) });
 }
 
-// INIT
-renderFeatured();
+renderFeat();
 renderFilters();
-renderCatalog();
-animateCounters();
+renderCat();
+initSR();
+initCounters();
 </script>
 
-</body>
-</html>
+
+
+</body></html>
